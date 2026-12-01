@@ -12,7 +12,7 @@ public class TestSpringbootHibernateOneManyMappingApplication {
     @Bean
     @ServiceConnection
     MySQLContainer<?> mysqlContainer() {
-        return new MySQLContainer<>("mysql:latest");
+        return new MySQLContainer<>("mysql:8.4");
     }
 
     public static void main(String[] args) {
