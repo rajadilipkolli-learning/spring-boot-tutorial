@@ -14,7 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.rememberme.JdbcTokenRepositoryImpl;
 import org.springframework.security.web.authentication.rememberme.PersistentTokenRepository;
-import org.springframework.security.web.util.matcher.AntPathRequestMatcher;
+import org.springframework.security.web.servlet.util.matcher.PathPatternRequestMatcher;
 
 @Configuration
 @EnableWebSecurity
@@ -41,7 +41,7 @@ public class WebSecurityConfig {
 	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
 		http
 				.headers(headers -> headers
-						.frameOptions().sameOrigin())
+						.frameOptions(frameOptions -> frameOptions.sameOrigin()))
 				.authorizeHttpRequests(requests -> requests
 						.requestMatchers("/resources/**", "/webjars/**", "/assets/**").permitAll()
 						.requestMatchers("/").permitAll()
@@ -53,7 +53,7 @@ public class WebSecurityConfig {
 						.failureUrl("/login?error")
 						.permitAll())
 				.logout(logout -> logout
-						.logoutRequestMatcher(new AntPathRequestMatcher("/logout"))
+						.logoutRequestMatcher(PathPatternRequestMatcher.withDefaults().matcher("/logout"))
 						.logoutSuccessUrl("/login?logout")
 						.deleteCookies("my-remember-me-cookie")
 						.permitAll())
